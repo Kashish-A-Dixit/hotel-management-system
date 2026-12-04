@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="navbar">
+    <h2>Add Room</h2>
+    <a href="logout.php">Logout</a>
+</div>
+
+<div class="form-container">
+    <h2>Add Room</h2>
+
+    <form id="roomForm" onsubmit="return submitForm('roomForm', 'add_room.php', function(data) { setTimeout(() => window.location.href='dashboard.html', 1500); })">
+        <label>Room Number *</label>
+        <input type="text" name="room_number" placeholder="Enter room number" required>
+
+        <label>Room Type *</label>
+        <select name="room_type" required>
+            <option value="">Select Type</option>
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+        </select>
+
+        <label>Price (Minimum ₹1000) *</label>
+        <input type="number" name="price" step="100" min="1000" placeholder="Enter price" required>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Available">Available</option>
+            <option value="Booked">Booked</option>
+            <option value="Maintenance">Maintenance</option>
+        </select>
+
+        <input type="hidden" name="csrf_token" id="csrf_token">
+        <button type="submit">Add Room</button>
+    </form>
+
+    <br>
+    <a href="dashboard.html">⬅ Back to Dashboard</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('get_csrf_token.php')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('csrf_token').value = data.csrf_token;
+        });
+});
+</script>
+
+</body>
+</html>

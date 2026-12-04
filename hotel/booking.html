@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="navbar">
+    <h2>Create Booking</h2>
+    <a href="logout.php">Logout</a>
+</div>
+
+<div class="form-container">
+    <h2>Create Booking</h2>
+
+    <form id="bookingForm" onsubmit="return submitForm('bookingForm', 'booking.php', function(data) { setTimeout(() => window.location.href='dashboard.html', 1500); })">
+        <label>Select Customer *</label>
+        <select id="customer_id" name="customer_id" required>
+            <option value="">Loading customers...</option>
+        </select>
+
+        <label>Select Room *</label>
+        <select id="room_id" name="room_id" required>
+            <option value="">Loading available rooms...</option>
+        </select>
+
+        <label>Check-In Date *</label>
+        <input type="date" name="check_in_date" required>
+
+        <label>Check-Out Date *</label>
+        <input type="date" name="check_out_date" required>
+
+        <input type="hidden" name="csrf_token" id="csrf_token">
+        <button type="submit">Create Booking</button>
+    </form>
+
+    <br>
+    <a href="dashboard.html">⬅ Back to Dashboard</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('get_csrf_token.php')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('csrf_token').value = data.csrf_token;
+        });
+    
+    loadDropdownData('customers', 'customer_id');
+    loadDropdownData('rooms', 'room_id');
+});
+</script>
+
+</body>
+</html>
+

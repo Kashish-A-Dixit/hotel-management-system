@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Customer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="navbar">
+    <h2>Add Customer</h2>
+    <a href="logout.php">Logout</a>
+</div>
+
+<div class="form-container">
+    <h2>Add Customer</h2>
+
+    <form id="customerForm" onsubmit="return submitForm('customerForm', 'add_customer.php', function(data) { setTimeout(() => window.location.href='dashboard.html', 1500); })">
+        <label>Customer Name *</label>
+        <input type="text" name="customer_name" placeholder="Enter customer name" required>
+
+        <label>Email *</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>Phone *</label>
+        <input type="tel" name="phone" placeholder="Enter phone number (10 digits)" pattern="[0-9]{10}" required>
+        
+        <label>Marital Status</label>
+        <select name="marital_status">
+            <option value="">Select Status</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Widowed">Widowed</option>
+        </select>
+
+        <label>Address</label>
+        <textarea name="address" placeholder="Enter address"></textarea>
+
+        <input type="hidden" name="csrf_token" id="csrf_token">
+        <button type="submit">Add Customer</button>
+    </form>
+
+    <br>
+    <a href="dashboard.html">⬅ Back to Dashboard</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('get_csrf_token.php')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('csrf_token').value = data.csrf_token;
+        });
+});
+</script>
+
+</body>
+</html>

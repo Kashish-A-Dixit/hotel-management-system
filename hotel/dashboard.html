@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="navbar">
+    <h2>Admin Panel</h2>
+    <div class="nav-buttons">
+        <span id="userDisplay"></span>
+        <a href="logout.php">Logout</a>
+    </div>
+</div>
+
+<div class="dashboard">
+
+    <h1>Welcome Admin</h1>
+
+    <div class="menu">
+        <a href="add_customer.html">Add Customer</a>
+        <a href="add_room.html">Add Room</a>
+        <a href="booking.html">Room Booking</a>
+        <a href="payment.html">Payment</a>
+        <a href="reports.html">Reports</a>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+// Check if user is logged in
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('check_auth.php')
+        .then(response => response.json())
+        .then(data => {
+            if (!data.authenticated) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userDisplay').textContent = 'User: ' + data.username;
+            }
+        });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Royal Stay Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="navbar">
+    <h2>Royal Stay Hotel</h2>
+    <a href="login.html">Admin Login</a>
+</div>
+
+<div class="dashboard">
+    <h1>Find Hotels Near You</h1>
+    
+    <p>Best Prices | Luxury Rooms | Premium Comfort</p>
+
+    <div class="menu">
+        <a href="#" title="Special Offers">🏆 Best Price Guarantee</a>
+        <a href="#" title="Room Types">❄️ AC Rooms</a>
+        <a href="#" title="Amenities">📶 Free WiFi</a>
+        <a href="#" title="Services">🔔 24/7 Room Service</a>
+        <a href="#" title="Parking">🚗 Free Parking</a>
+    </div>
+</div>
+
+<div class="form-container">
+    <h2>About Our Hotel</h2>
+    <p>
+        <strong>Royal Stay Hotel</strong> offers luxury accommodation with modern facilities.
+        Located in prime city area with easy transportation access.
+        We ensure comfort, hygiene and best service experience.
+    </p>
+
+    <h3>Contact Us</h3>
+    <p style="margin: 5px 0;">📞 Phone: +91 9876543210</p>
+    <p style="margin: 5px 0;">📧 Email: royalstay@email.com</p>
+    <p style="margin: 5px 0;">🏨 Address: 123 Main Street, City Center</p>
+</div>
+
+<div class="form-container">
+    <h2>Rate Your Stay</h2>
+
+    <form onsubmit="submitRating(event)">
+        <label>Your Rating</label>
+        <select id="rating" required>
+            <option value="">Select a rating</option>
+            <option value="1">⭐ Poor</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        </select>
+
+        <label style="margin-top: 15px;">Your Feedback (Optional)</label>
+        <textarea id="feedback" placeholder="Share your experience..." style="height: 100px;"></textarea>
+
+        <button type="submit" style="margin-top: 15px;">Submit Rating</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+<script>
+function submitRating(event) {
+    event.preventDefault();
+    const rating = document.getElementById('rating').value;
+    const feedback = document.getElementById('feedback').value;
+    
+    if (rating) {
+        alert('Thank you for your rating! ⭐ Rating: ' + rating + '/5');
+        event.target.reset();
+    }
+}
+</script>
+
+</body>
+</html>
